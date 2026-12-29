@@ -27,9 +27,15 @@ export default {
     };
     const portazo = dt >= PORTAZO;
 
-    art.cara(ctx, { venas: Math.min(1, Math.max(0, (dt - 2600) / 1600)), sorpresa: portazo });
+    art.cara(ctx, { venas: Math.min(1, Math.max(0, (dt - 2600) / 1600)), sorpresa: portazo, t });
     // la taza sube a la boca, se bebe y desaparece
-    if (dt < 4400) art.taza(ctx, lerp(200, 112, (dt - 1000) / 1400), lerp(176, 140, (dt - 1000) / 1400), dt, dt < 2400);
+    if (dt < 4400) {
+      ctx.save();
+      ctx.translate(lerp(215, 92, (dt - 1000) / 1400), lerp(150, 132, (dt - 1000) / 1400));
+      ctx.scale(3.4, 3.4); // primer plano: la taza se ve grande
+      art.taza(ctx, 0, 0, dt, dt < 2400);
+      ctx.restore();
+    }
     cue(2400, audio.sip);
 
     // destello de luz detras de el
@@ -59,7 +65,7 @@ export default {
       cue(5400, audio.babble);
       if (dt >= 6000 && dt < SALE) {
         art.globo(ctx, 126, 8, 180, 36);
-        ctx.font = '8px monospace';
+        ctx.font = '12px VT323, monospace';
         ctx.textAlign = 'left';
         ctx.fillStyle = '#000';
         wrap(ctx, `"${TEXTO}"`, 170).forEach((l, i) => ctx.fillText(l, 132, 22 + i * 10));

@@ -1,17 +1,11 @@
-import { mk, blur } from '../pix.js';
-import { drawRoom } from '../room.js';
+import { R, W, H } from '../pix.js';
+import { lamina } from '../art/imagenes.js';
 import * as audio from '../audio.js';
 import { player } from '../player.js';
 
 export default {
   enter(_ctx, go) {
     this.go = go;
-    // [apagada, prendida]: se dibujan y desenfocan una sola vez
-    this.bg = [false, true].map((lit) => {
-      const c = mk();
-      drawRoom(c.getContext('2d'), lit);
-      return blur(c);
-    });
     this.lit = true;
     this.burst = 0;
     this.next = 0;
@@ -45,17 +39,18 @@ export default {
       this.next = t + (this.burst ? 40 + Math.random() * 100 : 800 + Math.random() * 2500);
     }
     audio.buzz(this.lit);
-    ctx.drawImage(this.bg[+this.lit], 0, 0);
+    lamina(ctx, 'quirofano');
+    if (!this.lit) R(ctx, 'rgba(0,0,12,0.65)', 0, 0, W, H);
 
     ctx.textAlign = 'center';
-    ctx.font = 'bold 30px monospace';
+    ctx.font = 'bold 45px VT323, monospace';
     ctx.fillStyle = '#000';
     for (const [dx, dy] of [[2, 2], [-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.fillText('TRAUMADO2', 160 + dx, 52 + dy);
     ctx.fillStyle = '#d02020';
     ctx.fillText('TRAUMADO2', 160, 52);
 
     if (!audio.on() && Math.floor(t / 500) % 2) {
-      ctx.font = '10px monospace';
+      ctx.font = '15px VT323, monospace';
       ctx.fillStyle = '#e0e0e0';
       ctx.fillText('CLICK EN LA PANTALLA PARA ACTIVAR EL SONIDO', 160, 192);
     }

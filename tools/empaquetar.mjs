@@ -6,14 +6,15 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const salida = process.argv[2] ?? 'traumado2.html';
 const js = execFileSync('npx', ['--yes', 'esbuild@0.24.0', 'client/js/main.js', '--bundle', '--format=iife', '--minify'], { encoding: 'utf8', maxBuffer: 1 << 26 });
 
-const mime = { jpg: 'image/jpeg', png: 'image/png' };
+const mime = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2' };
 const assets = Object.fromEntries(
-  readdirSync('client/assets').map((f) => [f, `data:${mime[f.split('.').pop()]};base64,${readFileSync(`client/assets/${f}`).toString('base64')}`]),
+  readdirSync('client/assets').filter((f) => mime[f.split('.').pop()]).map((f) => [f, `data:${mime[f.split('.').pop()]};base64,${readFileSync(`client/assets/${f}`).toString('base64')}`]),
 );
 
 // Del index.html se toma tal cual el <style> y el cuerpo; el JS va inline.
 const index = readFileSync('client/index.html', 'utf8');
-const estilo = index.match(/<style>[\s\S]*<\/style>/)[0];
+const estilo = index.match(/<style>[\s\S]*<\/style>/)[0].replace('assets/vt323.woff2', assets['vt323.woff2']);
+delete assets['vt323.woff2']; // ya va en el CSS
 const cuerpo = index.match(/<div id="game">[\s\S]*<\/div>/)[0];
 const html = `<title>TRAUMADO2</title>
 ${estilo}

@@ -9,7 +9,6 @@ import { tunck } from '../hud.js';
 import * as audio from '../audio.js';
 
 const ACTIVAR = { x: 70, y: 112, w: 82, h: 18 }, SEGUIR = { x: 164, y: 112, w: 86, h: 18 };
-const ROJO = '#d96a6a', BLANCO = '#f4eeee';
 
 export default {
   enter(_c, go) {
@@ -50,8 +49,9 @@ export default {
 
   draw(ctx, t) {
     this.t = t;
-    const color = (i) => (this.p.blanca(i, t) ? (t - this.p.unas[i] > VENTANA * 0.85 ? '#eab0b0' : BLANCO) : ROJO);
-    mano(ctx, { unas: [color(0), color(1)], temblor: this.dolor.map((d) => (t - d < 600 ? (t - d) / 12 : 0)) });
+    const palidez = (i) => (this.p.blanca(i, t) ? (t - this.p.unas[i] > VENTANA * 0.85 ? 0.45 : 1) : 0);
+    const dolor = t - Math.max(...this.dolor);
+    mano(ctx, { palidez: [palidez(0), palidez(1)], temblor: dolor < 600 ? dolor / 12 : 0 });
     if (this.p.ventana(t)) R(ctx, '#ffd23f', 0, 0, 320, 2); // la ventana de 7 segundos esta abierta
     if (this.listo !== null) {
       caption(ctx, 'Dolor a la extensión pasiva y llenado capilar enlentecido… esto no está bien.', 'Dr', 160);
@@ -59,11 +59,11 @@ export default {
     }
     if (this.pideSonido) {
       R(ctx, 'rgba(0,0,0,0.78)', 0, 0, W, H);
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 13.5px VT323, monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd23f';
       ctx.fillText('ESTE PUZZLE NECESITA SONIDO', 160, 66);
-      ctx.font = '8px monospace';
+      ctx.font = '12px VT323, monospace';
       ctx.fillStyle = '#fff';
       wrap(ctx, 'Activá el sonido para jugar este puzzle.', 230).forEach((l, i) => ctx.fillText(l, 160, 82 + i * 10));
       button(ctx, ACTIVAR, 'Activar sonido');

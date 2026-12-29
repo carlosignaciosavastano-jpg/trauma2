@@ -65,11 +65,11 @@ function dibujarCelular(ctx) {
   R(ctx, '#2c2c34', PHONE.x + 2, PHONE.y + 2, PHONE.w - 4, PHONE.h - 4);
   R(ctx, '#1a3a5a', PHONE.x + 6, PHONE.y + 12, PHONE.w - 12, 158);
   ctx.textAlign = 'center';
-  ctx.font = 'bold 8px monospace';
+  ctx.font = 'bold 12px VT323, monospace';
   ctx.fillStyle = '#9fd0ff';
   ctx.fillText('Hospital Móvil', 160, 28);
   ctx.fillStyle = '#fff';
-  ctx.font = '10px monospace';
+  ctx.font = '15px VT323, monospace';
   ctx.fillText('07:12', 160, 46);
   ctx.beginPath();
   ctx.arc(160, 182, 6, 0, Math.PI * 2);
@@ -80,7 +80,7 @@ function dibujarCelular(ctx) {
     ['1  MENSAJES', '2  MAPA', '3  AYUDA!!!'].forEach((t, i) => button(ctx, BTN[i], t));
     return;
   }
-  ctx.font = '8px monospace';
+  ctx.font = '12px VT323, monospace';
   ctx.textAlign = 'left';
   const lineas = vista === 'ayuda' ? [ayuda] : MENSAJES[game.pantalla] ?? MENSAJES.consultorio;
   let y = 62;
@@ -114,7 +114,7 @@ export function draw(ctx, t) {
     if (t - aviso.t0 > aviso.ms) aviso = null;
     else {
       R(ctx, '#000', 0, 186, W, 14);
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 13.5px VT323, monospace';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd23f';
       ctx.fillText(aviso.text, 160, 196);

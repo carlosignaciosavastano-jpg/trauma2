@@ -38,7 +38,7 @@ export const COLOR = { Dr: '#ffd23f', Pte: '#8fe3a0' };
 
 // Cuadro de texto abajo: `who` colorea el nombre de quien habla. Devuelve la altura usada.
 export function caption(ctx, text, who, y = 150) {
-  ctx.font = '8px monospace';
+  ctx.font = '12px VT323, monospace';
   ctx.textAlign = 'left';
   const lines = wrap(ctx, text, W - 20);
   const h = 10 + lines.length * 10 + (who ? 10 : 0);
@@ -55,7 +55,7 @@ export function button(ctx, r, label, { off = false } = {}) {
   const on = !off && hover(r);
   R(ctx, '#000', r.x - 1, r.y - 1, r.w + 2, r.h + 2);
   R(ctx, off ? '#444' : on ? '#ffd23f' : '#d02020', r.x, r.y, r.w, r.h);
-  ctx.font = 'bold 8px monospace';
+  ctx.font = 'bold 12px VT323, monospace';
   ctx.textAlign = 'center';
   ctx.fillStyle = off ? '#888' : on ? '#000' : '#fff';
   ctx.fillText(label, r.x + r.w / 2, r.y + r.h / 2 + 3);
@@ -63,7 +63,7 @@ export function button(ctx, r, label, { off = false } = {}) {
 
 // Lista de opciones de dialogo, de abajo hacia arriba. Devuelve los rectangulos para detectar clicks.
 export function options(ctx, list) {
-  ctx.font = '8px monospace';
+  ctx.font = '12px VT323, monospace';
   const rows = list.map((t) => wrap(ctx, t, W - 34));
   const h = rows.reduce((s, r) => s + r.length * 9 + 4, 4);
   const top = H - h;

@@ -26,7 +26,7 @@ export default {
     this.t = t;
     R(ctx, '#0e2238', 0, 0, W, H);
     ctx.textAlign = 'center';
-    ctx.font = 'bold 9px monospace';
+    ctx.font = 'bold 13.5px VT323, monospace';
     ctx.fillStyle = '#9fd0ff';
     ctx.fillText('PLANO DEL HOSPITAL', 140, 8);
 
@@ -45,10 +45,10 @@ export default {
     for (const s of [...Object.values(SALAS), ...Object.values(SIN_SALIDA)]) {
       const [x, y, w, h] = s.r;
       // letra grande si entra, mas chica si no; el nombre se parte en palabras si hace falta
-      ctx.font = 'bold 7px monospace';
+      ctx.font = 'bold 10.5px VT323, monospace';
       let partes = [s.nombre];
       if (ctx.measureText(s.nombre).width > w - 4) partes = s.nombre.split(' ');
-      if (partes.some((l) => ctx.measureText(l).width > w - 4)) ctx.font = 'bold 6px monospace';
+      if (partes.some((l) => ctx.measureText(l).width > w - 4)) ctx.font = 'bold 9px VT323, monospace';
       partes.forEach((l, i) => ctx.fillText(l, x + w / 2, y + h / 2 + 2.5 + (i - (partes.length - 1) / 2) * 8));
     }
     // inicio y meta
@@ -62,7 +62,7 @@ export default {
 
     // mensajes
     R(ctx, '#000', 0, 187, W, 13);
-    ctx.font = 'bold 8px monospace';
+    ctx.font = 'bold 12px VT323, monospace';
     ctx.fillStyle = '#ffd23f';
     ctx.fillText(
       t - this.fuera < 1600
@@ -74,7 +74,7 @@ export default {
     if (t - this.fuera < 400) R(ctx, 'rgba(208,32,32,0.35)', 0, 0, W, H);
     if (this.llego !== null) {
       R(ctx, 'rgba(0,0,0,0.6)', 0, 80, W, 40);
-      ctx.font = 'bold 14px monospace';
+      ctx.font = 'bold 21px VT323, monospace';
       ctx.fillStyle = '#fff';
       ctx.fillText('¡Llegaste a la guardia!', 160, 106);
       if (t - this.llego > 1800) this.go('guardia');

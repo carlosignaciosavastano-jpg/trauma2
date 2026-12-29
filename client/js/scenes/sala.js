@@ -7,7 +7,6 @@ import { decir, tunck } from '../hud.js';
 import * as audio from '../audio.js';
 
 const TEXTO = 'Un día difícil para un R1, toda la noche despierto viendo pacientes con traumatismos del 5° dedo del pie, ODIO las patas de los sillones y las camas!!!!......Si tan solo tuviera la energía suficiente para continuar!!!';
-const CELULAR_ESPALDA = { x: 230, y: 84, w: 18, h: 26 };
 const MARGEN = { x: 290, y: 0, w: 30, h: 200 }; // soltar el celular aca cuenta como "en el lugar"
 
 export default {
@@ -16,6 +15,7 @@ export default {
     this.etapa = etapa;
     this.t0 = null;
     this.arrastre = null;
+    this.leido = undefined;
     this.bostezo = false;
     this.typer = new Typer(TEXTO);
     game.pantalla = 'sala';
@@ -33,23 +33,26 @@ export default {
       if (dt > 4200) this.pasarAFrente();
     } else if (this.etapa === 'frente') {
       art.frente(ctx, dt, { taza: this.arrastre !== 'taza', celular: this.arrastre !== 'celular' });
-      caption(ctx, this.typer.shown(t), null, 150);
-      if (!game.dock && this.typer.done(t)) {
+      if (!game.dock) {
+        caption(ctx, this.typer.shown(t), null, 150);
+        if (this.typer.done(t)) this.leido ??= t;
+      }
+      if (!game.dock && t - this.leido > 3500) { // el texto se va: tapaba el escritorio
         game.dock = true; // aparece el lugar del celular en el margen
         decir('Arrastrá los objetos con el mouse', 6000);
       }
     } else {
       art.espalda(ctx, dt, { celular: this.arrastre !== 'celular' && !game.celular });
     }
-    if (this.arrastre === 'taza') art.taza(ctx, mouse.x - 9, mouse.y - 8, dt);
-    if (this.arrastre === 'celular') art.celular(ctx, mouse.x - 6, mouse.y - 10);
+    if (this.arrastre === 'taza') art.taza(ctx, mouse.x - 10, mouse.y - 10, dt);
+    if (this.arrastre === 'celular') art.celular(ctx, mouse.x - 6, mouse.y - 11);
   },
 
   down(x, y) {
     if (this.etapa === 'frente' && game.dock) {
       if (inRect(x, y, art.ZONA.taza)) this.arrastre = 'taza';
       else if (inRect(x, y, art.ZONA.celular)) this.arrastre = 'celular';
-    } else if (this.etapa === 'espalda' && !game.celular && inRect(x, y, CELULAR_ESPALDA)) this.arrastre = 'celular';
+    } else if (this.etapa === 'espalda' && !game.celular && inRect(x, y, art.CELULAR_ESPALDA)) this.arrastre = 'celular';
   },
 
   up(x, y) {
@@ -68,6 +71,6 @@ export default {
 
   click() {
     if (this.etapa === 'lateral') this.pasarAFrente();
-    else if (this.etapa === 'frente' && !game.dock) this.typer.skip();
+    else if (this.etapa === 'frente' && !game.dock) { if (this.leido) this.leido = -1e9; else this.typer.skip(); }
   },
 };

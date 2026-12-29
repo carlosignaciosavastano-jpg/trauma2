@@ -2,10 +2,12 @@ import { scenes } from './scenes/index.js';
 import * as hud from './hud.js';
 import { mouse, inRect } from './ui.js';
 import * as audio from './audio.js';
-import { R } from './pix.js';
+import { R, W, H } from './pix.js';
+import { precargar } from './art/imagenes.js';
 
 const canvas = document.getElementById('screen');
 const ctx = canvas.getContext('2d');
+ctx.scale(canvas.width / W, canvas.height / H); // las escenas dibujan en 320x200; el canvas tiene mas resolucion
 let current = null;
 
 // Cambia de escena. Una escena es { enter?(ctx, go, arg), draw(ctx, t), down/move/up/click?(x, y), hud? }.
@@ -35,13 +37,13 @@ function dibujarParlante() {
   ctx.stroke();
 }
 
-// Punteros en pixeles del canvas (320x200), no de la pantalla. down captura el puntero
+// Punteros en pixeles del juego (320x200), no de la pantalla. down captura el puntero
 // para que el arrastre siga si el mouse sale del canvas.
 for (const [dom, name] of [['pointerdown', 'down'], ['pointermove', 'move'], ['pointerup', 'up'], ['click', 'click']]) {
   canvas.addEventListener(dom, (e) => {
     const r = canvas.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * canvas.width;
-    const y = ((e.clientY - r.top) / r.height) * canvas.height;
+    const x = ((e.clientX - r.left) / r.width) * W;
+    const y = ((e.clientY - r.top) / r.height) * H;
     if (name === 'down') canvas.setPointerCapture?.(e.pointerId);
     if (name === 'move') { mouse.x = x; mouse.y = y; }
     if (inRect(x, y, PARLANTE)) { // el parlante se queda con todos los eventos sobre el
@@ -60,5 +62,7 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
+precargar();
+document.fonts?.load('12px VT323');
 go('title');
 requestAnimationFrame(frame);

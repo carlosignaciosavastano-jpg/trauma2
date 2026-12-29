@@ -31,7 +31,7 @@ export default {
       const s = this.typer.shown(t);
       if (f.centro) {
         R(ctx, 'rgba(0,0,0,0.55)', 0, 54, W, 92);
-        ctx.font = 'bold 12px monospace';
+        ctx.font = 'bold 18px VT323, monospace';
         ctx.textAlign = 'center';
         ctx.fillStyle = '#fff';
         wrap(ctx, s, W - 40).forEach((l, i) => ctx.fillText(l, W / 2, 76 + i * 16));

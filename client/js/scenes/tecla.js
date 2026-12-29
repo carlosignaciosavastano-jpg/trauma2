@@ -45,9 +45,13 @@ export default {
       const baja = Math.sin(fase * Math.PI) * 5;
       ctx.fillStyle = 'rgba(70,30,10,0.35)';
       ctx.beginPath(); ctx.ellipse(cx, cy + 6, 22, 5, 0, 0, Math.PI * 2); ctx.fill();
-      R(ctx, '#a0714f', cx - 5, 0, 10, cy - 4 + baja);
-      R(ctx, '#150d08', cx - 3, cy - 30 + baja, 1, 2);
-      R(ctx, '#150d08', cx + 2, cy - 18 + baja, 1, 2);
+      const g = ctx.createLinearGradient(cx - 8, 0, cx + 8, 0);
+      g.addColorStop(0, '#8a5230'); g.addColorStop(0.45, '#e0a070'); g.addColorStop(1, '#7a4526');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.roundRect(cx - 8, -20, 16, cy + 17 + baja, 8); ctx.fill();
+      ctx.fillStyle = '#f0c0a4'; // una
+      ctx.beginPath(); ctx.roundRect(cx - 5, cy - 17 + baja, 10, 11, 4); ctx.fill();
+      for (let k = 0; k < 9; k++) R(ctx, '#150d08', cx - 5 + ((k * 7) % 11), 6 + k * 4 + baja, 0.5, 2.5);
       if (ms >= PULSOS * CADENCIA) caption(ctx, 'Signo de la tecla positivo: seudocharretera de la luxación acromio-clavicular.', 'Dr', 160);
       if (ms > PULSOS * CADENCIA + 4500) this.salir();
     }

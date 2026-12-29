@@ -3,24 +3,13 @@
 import { sala } from '../art/consultorio.js';
 import { sentado, cara } from '../art/pacientes.js';
 import { mano, rxDiagnostico } from '../art/cuerpo.js';
-import { W, H, mk, blur } from '../pix.js';
-import * as guardia from '../art/guardia.js';
+import { W, H } from '../pix.js';
 import { game } from '../game/state.js';
 import { ARBOL, PACIENTES } from '../game/pacientes.js';
 import { iniciarCaso } from '../game/caso.js';
 import { Typer, caption, options, inRect } from '../ui.js';
 import { demanda, victoria } from './final.js';
 import * as audio from '../audio.js';
-
-let espera = null; // sala de espera desenfocada (se arma una vez)
-function fondoEspera() {
-  if (!espera) {
-    const src = mk();
-    guardia.sala(src.getContext('2d'), 0);
-    espera = blur(src);
-  }
-  return espera;
-}
 
 const INTRO_MS = 2400;
 
@@ -82,8 +71,7 @@ export default {
     const id = game.caso.id;
     if (this.fase === 'intro') {
       this.t0 ??= t;
-      ctx.drawImage(fondoEspera(), 0, 0);
-      cara(ctx, id, 160, 92, 1.25, 1, t);
+      cara(ctx, id, t - this.t0);
       caption(ctx, PACIENTES[id].nombre, null, 176);
       if (t - this.t0 > INTRO_MS) this.entrar('inicio');
       return;
@@ -91,7 +79,7 @@ export default {
     const vista = this.n.vista;
     if (vista === 'mano') mano(ctx);
     else if (vista === 'rx_ac') rxDiagnostico(ctx);
-    else sala(ctx, t, { lado: true, detras: (c) => sentado(c, id, 160, 30, t) });
+    else sala(ctx, t, { lado: true, detras: (c) => sentado(c, id, t) });
 
     if (this.fase === 'opciones') this.rects = options(ctx, this.n.opciones.map((o) => o[0]));
     else if (this.linea) {

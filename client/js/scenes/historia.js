@@ -29,10 +29,10 @@ export const pronto = {
     R(ctx, '#111', 0, 0, W, H);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffd23f';
-    ctx.font = 'bold 12px monospace';
+    ctx.font = 'bold 18px VT323, monospace';
     ctx.fillText(`Back story de ${NAMES[game.personaje]}`, W / 2, 80);
     ctx.fillStyle = '#fff';
-    ctx.font = '10px monospace';
+    ctx.font = '15px VT323, monospace';
     ctx.fillText('en desarrollo. Por ahora jugá con el Dr Rubio.', W / 2, 100);
     ctx.fillText('(click para volver)', W / 2, 130);
   },
