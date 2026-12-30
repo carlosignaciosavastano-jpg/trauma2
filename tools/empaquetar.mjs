@@ -13,8 +13,8 @@ const assets = Object.fromEntries(
 
 // Del index.html se toma tal cual el <style> y el cuerpo; el JS va inline.
 const index = readFileSync('client/index.html', 'utf8');
-const estilo = index.match(/<style>[\s\S]*<\/style>/)[0].replace('assets/vt323.woff2', assets['vt323.woff2']);
-delete assets['vt323.woff2']; // ya va en el CSS
+const estilo = index.match(/<style>[\s\S]*<\/style>/)[0].replace(/assets\/([\w-]+\.woff2)/g, (_, f) => assets[f]);
+for (const f in assets) if (f.endsWith('.woff2')) delete assets[f]; // ya van en el CSS
 const cuerpo = index.match(/<div id="game">[\s\S]*<\/div>/)[0];
 const html = `<title>TRAUMADO2</title>
 ${estilo}

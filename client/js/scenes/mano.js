@@ -3,7 +3,7 @@ import { mano, MANO } from '../art/cuerpo.js';
 import { CincoP, VENTANA } from '../game/cincop.js';
 import { activar, resolver } from '../game/state.js';
 import { terminarPuzzle } from '../game/caso.js';
-import { R, W, H } from '../pix.js';
+import { F, R, W, H } from '../pix.js';
 import { button, caption, inRect, wrap } from '../ui.js';
 import { tunck } from '../hud.js';
 import * as audio from '../audio.js';
@@ -59,11 +59,11 @@ export default {
     }
     if (this.pideSonido) {
       R(ctx, 'rgba(0,0,0,0.78)', 0, 0, W, H);
-      ctx.font = 'bold 13.5px VT323, monospace';
+      ctx.font = F(12);
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd23f';
       ctx.fillText('ESTE PUZZLE NECESITA SONIDO', 160, 66);
-      ctx.font = '12px VT323, monospace';
+      ctx.font = F(11);
       ctx.fillStyle = '#fff';
       wrap(ctx, 'Activá el sonido para jugar este puzzle.', 230).forEach((l, i) => ctx.fillText(l, 160, 82 + i * 10));
       button(ctx, ACTIVAR, 'Activar sonido');

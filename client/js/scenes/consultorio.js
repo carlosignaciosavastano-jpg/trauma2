@@ -1,6 +1,6 @@
 // El consultorio del Dr: computadora con "Agenda de turnos" y "Dx por Imagenes".
 import { sala, BOTONES } from '../art/consultorio.js';
-import { R, W, H } from '../pix.js';
+import { F, R, W, H } from '../pix.js';
 import { game } from '../game/state.js';
 import { ORDEN, PACIENTES } from '../game/pacientes.js';
 import { destinoImagenes, dxListo, pedirEstudio, verImagenes } from '../game/caso.js';
@@ -25,7 +25,7 @@ export default {
   ventana(ctx, titulo) {
     R(ctx, '#0c2a52', 0, 0, W, H);
     R(ctx, '#1d4a98', 0, 0, W, 16);
-    ctx.font = 'bold 12px VT323, monospace';
+    ctx.font = F(10.5);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fff';
     ctx.fillText(titulo, 6, 11);
@@ -39,7 +39,7 @@ export default {
     if (this.modo === 'hub') {
       sala(ctx, t);
       ctx.textAlign = 'center';
-      ctx.font = '9px VT323, monospace';
+      ctx.font = F(8.5);
       ctx.fillStyle = '#9fd0ff';
       const esperan = ORDEN.length - Object.keys(game.atendidos).length;
       ctx.fillText(`Pacientes en espera: ${esperan}`, 160, 84);
@@ -59,10 +59,10 @@ export default {
       this.rects = filas(4, 30);
       ESTUDIOS.forEach((e, i) => button(ctx, this.rects[i], e));
     } else {
-      ctx.font = '12px VT323, monospace';
+      ctx.font = F(11);
       ctx.fillStyle = '#fff';
       ctx.textAlign = 'left';
-      wrap(ctx, this.msg, 270).forEach((l, i) => ctx.fillText(l, 24, 60 + i * 12));
+      wrap(ctx, this.msg, 270).forEach((l, i) => ctx.fillText(l, 24, 60 + i * 15));
     }
   },
 

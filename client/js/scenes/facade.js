@@ -1,4 +1,4 @@
-import { R, W } from '../pix.js';
+import { F, R, W } from '../pix.js';
 import { lamina } from '../art/imagenes.js';
 import { SPRITES, drawSprite } from '../sprites.js';
 import { player } from '../player.js';
@@ -11,6 +11,7 @@ const BASE = 171; // pies de los personajes; los nombres van debajo
 
 export function drawFacade(c) {
   lamina(c, 'fachada');
+  R(c, '#000', 0, 184, W, 16); // la lamina no llega abajo: tapa lo que dejo la escena anterior
 }
 
 export default {
@@ -48,11 +49,11 @@ export default {
     IDS.forEach((id, i) => {
       drawSprite(ctx, id, XS[i], BASE);
 
-      // nombre debajo del personaje, con contorno para que se lea sobre la vereda
+      // nombre debajo del personaje, sobre negro para que se lea sobre la vereda
       const on = i === this.hover;
-      ctx.font = 'bold 13.5px VT323, monospace';
-      ctx.fillStyle = '#000';
-      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) ctx.fillText(NAMES[id], XS[i] + dx, BASE + 11 + dy);
+      ctx.font = F(10);
+      const w = ctx.measureText(NAMES[id]).width + 6;
+      R(ctx, '#000', XS[i] - w / 2, BASE + 2, w, 11);
       ctx.fillStyle = on ? '#ffd23f' : '#fff';
       ctx.fillText(NAMES[id], XS[i], BASE + 11);
 
@@ -66,7 +67,7 @@ export default {
     });
 
     R(ctx, '#000', 0, 184, W, 16);
-    ctx.font = '15px VT323, monospace';
+    ctx.font = F(11);
     ctx.fillStyle = '#ffd23f';
     ctx.fillText('ELEGÍ A TU MÉDICO DE GUARDIA', 160, 196);
   },

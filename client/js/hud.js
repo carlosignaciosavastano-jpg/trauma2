@@ -1,6 +1,6 @@
 // Interfaz fija sobre las escenas: el lugar del celular en el margen derecho, el smartphone
 // (mensajes, mapa, ayuda) y el aviso "Hummm" de la voz del doctor.
-import { R, W, H } from './pix.js';
+import { F, R, W, H } from './pix.js';
 import { game, pedirAyuda, resolver } from './game/state.js';
 import * as audio from './audio.js';
 import { inRect, wrap, button } from './ui.js';
@@ -65,11 +65,11 @@ function dibujarCelular(ctx) {
   R(ctx, '#2c2c34', PHONE.x + 2, PHONE.y + 2, PHONE.w - 4, PHONE.h - 4);
   R(ctx, '#1a3a5a', PHONE.x + 6, PHONE.y + 12, PHONE.w - 12, 158);
   ctx.textAlign = 'center';
-  ctx.font = 'bold 12px VT323, monospace';
+  ctx.font = F(10);
   ctx.fillStyle = '#9fd0ff';
   ctx.fillText('Hospital Móvil', 160, 28);
   ctx.fillStyle = '#fff';
-  ctx.font = '15px VT323, monospace';
+  ctx.font = F(12);
   ctx.fillText('07:12', 160, 46);
   ctx.beginPath();
   ctx.arc(160, 182, 6, 0, Math.PI * 2);
@@ -80,14 +80,14 @@ function dibujarCelular(ctx) {
     ['1  MENSAJES', '2  MAPA', '3  AYUDA!!!'].forEach((t, i) => button(ctx, BTN[i], t));
     return;
   }
-  ctx.font = '12px VT323, monospace';
+  ctx.font = F(9.5);
   ctx.textAlign = 'left';
   const lineas = vista === 'ayuda' ? [ayuda] : MENSAJES[game.pantalla] ?? MENSAJES.consultorio;
   let y = 62;
   lineas.forEach((m, i) => {
     const extra = vista === 'msgs' && game.pantalla === 'sala' && i === 2;
     ctx.fillStyle = extra ? '#8aa' : '#fff';
-    for (const l of wrap(ctx, m, 100)) { ctx.fillText(l, 110, y); y += 10; }
+    for (const l of wrap(ctx, m, 103)) { ctx.fillText(l, 109, y); y += 11.5; }
     y += 8;
   });
 }
@@ -113,8 +113,8 @@ export function draw(ctx, t) {
     aviso.t0 ??= t;
     if (t - aviso.t0 > aviso.ms) aviso = null;
     else {
-      R(ctx, '#000', 0, 186, W, 14);
-      ctx.font = 'bold 13.5px VT323, monospace';
+      R(ctx, '#000', 0, 184, W, 16);
+      ctx.font = F(10.5);
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffd23f';
       ctx.fillText(aviso.text, 160, 196);

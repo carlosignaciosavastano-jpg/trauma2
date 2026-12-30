@@ -1,5 +1,5 @@
 // Abogado, heroe con su pantalla de cierre y el "despertar" del Dr.
-import { R, W, H } from '../pix.js';
+import { F, R, W, H } from '../pix.js';
 import { lamina, primerPlano } from './imagenes.js';
 import { wrap } from '../ui.js';
 
@@ -10,18 +10,18 @@ export function abogado(c, dt, texto) {
   primerPlano(c, 'abogado', { zoom: 1 + Math.min(1, dt / 3000) * 0.05, fx: 80, fy: 90 });
   // citacion que se agita
   c.save();
-  c.translate(240, 100);
+  c.translate(237, 104);
   c.rotate(Math.sin(dt / 250) * 0.04);
-  R(c, '#f4f0e0', -62, -62, 124, 124);
-  R(c, '#c0201e', -62, -62, 124, 12);
-  c.font = 'bold 12px VT323, monospace';
+  R(c, '#f4f0e0', -72, -84, 144, 172);
+  R(c, '#c0201e', -72, -84, 144, 17);
+  c.font = F(10.5);
   c.textAlign = 'center';
   c.fillStyle = '#fff';
-  c.fillText('CITACIÓN JUDICIAL', 0, -53);
+  c.fillText('CITACIÓN JUDICIAL', 0, -71.5);
   c.fillStyle = '#222';
-  c.font = '9px VT323, monospace';
-  wrap(c, texto, 112).slice(0, 10).forEach((l, i) => c.fillText(l, 0, -38 + i * 8));
-  el(c, '#c0201e', 38, 52, 9, 9);
+  c.font = F(9.5);
+  wrap(c, texto, 134).forEach((l, i) => c.fillText(l, 0, -55 + i * 11.5));
+  el(c, '#c0201e', 56, 74, 8, 8);
   c.restore();
 }
 

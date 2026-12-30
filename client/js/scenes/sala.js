@@ -34,7 +34,7 @@ export default {
     } else if (this.etapa === 'frente') {
       art.frente(ctx, dt, { taza: this.arrastre !== 'taza', celular: this.arrastre !== 'celular' });
       if (!game.dock) {
-        caption(ctx, this.typer.shown(t), null, 150);
+        caption(ctx, this.typer.shown(t), null, 150, TEXTO);
         if (this.typer.done(t)) this.leido ??= t;
       }
       if (!game.dock && t - this.leido > 3500) { // el texto se va: tapaba el escritorio

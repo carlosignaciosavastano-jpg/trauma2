@@ -70,7 +70,7 @@ export default {
         caption(ctx, 'RX del paciente.', null, 176);
         if (t - this.t0 >= VER_MS) this.fase = 'opciones';
       } else {
-        caption(ctx, 'Tienes idea de lo que tenemos aquí?', 'Dr', 116);
+        caption(ctx, 'Tienes idea de lo que tenemos aquí?', 'Dr', 106);
         this.rects = options(ctx, DIAGNOSTICOS);
       }
       return;

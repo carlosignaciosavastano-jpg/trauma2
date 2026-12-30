@@ -1,5 +1,5 @@
 // Cinematica: el Dr toma el cafe (primer plano). Guion por tiempos, sin interaccion.
-import { R, W, H } from '../pix.js';
+import { F, R, W, H } from '../pix.js';
 import * as art from '../art/sala.js';
 import * as audio from '../audio.js';
 import { wrap } from '../ui.js';
@@ -65,10 +65,10 @@ export default {
       cue(5400, audio.babble);
       if (dt >= 6000 && dt < SALE) {
         art.globo(ctx, 126, 8, 180, 36);
-        ctx.font = '12px VT323, monospace';
+        ctx.font = F(10);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#000';
-        wrap(ctx, `"${TEXTO}"`, 170).forEach((l, i) => ctx.fillText(l, 132, 22 + i * 10));
+        wrap(ctx, `"${TEXTO}"`, 170).forEach((l, i) => ctx.fillText(l, 131, 22 + i * 13));
       }
     }
     cue(PORTAZO, audio.door);

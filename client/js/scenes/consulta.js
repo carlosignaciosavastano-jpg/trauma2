@@ -83,7 +83,7 @@ export default {
 
     if (this.fase === 'opciones') this.rects = options(ctx, this.n.opciones.map((o) => o[0]));
     else if (this.linea) {
-      caption(ctx, this.typer.shown(t), this.linea.who);
+      caption(ctx, this.typer.shown(t), this.linea.who, 150, this.linea.text);
       if (this.typer.done(t) && Math.floor(t / 400) % 2) { ctx.fillStyle = '#ffd23f'; ctx.fillText('▼', W - 12, H - 6); }
     }
   },

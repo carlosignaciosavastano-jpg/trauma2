@@ -7,7 +7,6 @@ import { precargar } from './art/imagenes.js';
 
 const canvas = document.getElementById('screen');
 const ctx = canvas.getContext('2d');
-ctx.scale(canvas.width / W, canvas.height / H); // las escenas dibujan en 320x200; el canvas tiene mas resolucion
 let current = null;
 
 // Cambia de escena. Una escena es { enter?(ctx, go, arg), draw(ctx, t), down/move/up/click?(x, y), hud? }.
@@ -55,7 +54,16 @@ for (const [dom, name] of [['pointerdown', 'down'], ['pointermove', 'move'], ['p
   });
 }
 
+// El canvas tiene los mismos pixeles que ocupa en pantalla (si no, el navegador lo reescala y la letra
+// queda dentada); las escenas siguen dibujando en 320x200.
+function ajustar() {
+  const w = Math.min(1920, Math.max(W, Math.round(canvas.clientWidth * (globalThis.devicePixelRatio || 1))));
+  if (canvas.width !== w) { canvas.width = w; canvas.height = Math.round((w * H) / W); }
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+}
+
 function frame(t) {
+  ajustar();
   current.draw(ctx, t);
   if (current.hud !== false) hud.draw(ctx, t);
   dibujarParlante();
@@ -64,5 +72,6 @@ function frame(t) {
 
 precargar();
 document.fonts?.load('12px VT323');
+document.fonts?.load('bold 12px Atkinson');
 go('title');
 requestAnimationFrame(frame);

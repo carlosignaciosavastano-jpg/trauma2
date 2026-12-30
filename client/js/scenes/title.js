@@ -1,4 +1,4 @@
-import { R, W, H } from '../pix.js';
+import { F, R, W, H } from '../pix.js';
 import { lamina } from '../art/imagenes.js';
 import * as audio from '../audio.js';
 import { player } from '../player.js';
@@ -50,8 +50,9 @@ export default {
     ctx.fillText('TRAUMADO2', 160, 52);
 
     if (!audio.on() && Math.floor(t / 500) % 2) {
-      ctx.font = '15px VT323, monospace';
-      ctx.fillStyle = '#e0e0e0';
+      ctx.font = F(10);
+      R(ctx, '#000', 0, 182, W, 15);
+      ctx.fillStyle = '#fff';
       ctx.fillText('CLICK EN LA PANTALLA PARA ACTIVAR EL SONIDO', 160, 192);
     }
   },

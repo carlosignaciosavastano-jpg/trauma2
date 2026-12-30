@@ -20,4 +20,4 @@ Personajes originales. Repetir su descripción en cada pedido:
 
 Sprites: fondo magenta liso `#FF00FF`, después se hace transparente.
 Si se cambia una lámina hay que recalibrar las zonas de click (`MANO`, `ZONA`, `CELULAR_ESPALDA`, `OJOS`).
-Fuente: VT323 (licencia SIL OFL 1.1).
+Letra: Atkinson Hyperlegible para todo lo que se lee; VT323 solo en el título (ambas SIL OFL 1.1). Mínimo 7 px de juego, diálogos 11.

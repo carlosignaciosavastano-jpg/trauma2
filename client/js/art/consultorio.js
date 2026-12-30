@@ -1,5 +1,5 @@
 // Consultorio en primera persona: fondo pixel art; monitor, cartelito y manos peludas del Dr por codigo.
-import { R } from '../pix.js';
+import { F, R } from '../pix.js';
 import { imagen, lamina } from './imagenes.js';
 
 // Monitor grande (solo el Dr) o chico a un costado (cuando hay un paciente en la silla).
@@ -33,9 +33,9 @@ function cartelito(c) {
   R(c, '#2a2a2a', 7, 175, 88, 18);
   c.textAlign = 'center';
   c.fillStyle = '#ffe27a';
-  c.font = 'bold 9px VT323, monospace';
+  c.font = F(8.5);
   c.fillText('Dr Rubio · MP 007', 51, 183);
-  c.font = '8px VT323, monospace';
+  c.font = F(7);
   c.fillText('Médico de las estrellas', 51, 190);
 }
 

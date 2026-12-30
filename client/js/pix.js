@@ -1,5 +1,8 @@
 export const W = 320, H = 200;
 
+// Letra de lectura (Atkinson Hyperlegible). VT323 queda solo para el titulo y las "z".
+export const F = (px) => `bold ${px}px Atkinson, Verdana, sans-serif`;
+
 // Rectangulo relleno con coordenadas enteras (todo el arte se dibuja con esto).
 export const R = (c, col, x, y, w, h) => {
   c.fillStyle = col;

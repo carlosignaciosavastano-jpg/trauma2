@@ -30,7 +30,7 @@ export const precargar = () => [...PIXEL, ...PINTADO, ...SPRITES].forEach((n) =>
 export function lamina(c, nombre, x = 0, y = 0, w = W) {
   const i = imagen(`${nombre}.webp`);
   if (!i) return R(c, '#1a1a22', x, y, w, H);
-  c.imageSmoothingEnabled = !PIXEL.includes(nombre);
+  c.imageSmoothingEnabled = !PIXEL.includes(nombre) || c.canvas.width < i.width * 1.5; // achicado sin suavizar se ve sucio
   c.imageSmoothingQuality = 'high';
   c.drawImage(i, x, y, w, (i.height * w) / i.width);
 }
