@@ -1,5 +1,5 @@
-// Consultorio en primera persona: fondo pixel art; monitor, cartelito y manos peludas del Dr por codigo.
-import { F, R } from '../pix.js';
+// Consultorio en primera persona: fondo pixel art; monitor, sello y manos peludas del Dr por codigo.
+import { R } from '../pix.js';
 import { imagen, lamina, sprite } from './imagenes.js';
 
 // Monitor grande (solo el Dr) o chico a un costado (cuando hay un paciente en la silla).
@@ -27,18 +27,6 @@ function monitor(c, m) {
   R(c, '#3fbf5a', m.x + m.w - 10, m.y + m.h - 7, 3, 2);
 }
 
-function cartelito(c) {
-  R(c, '#000', 5, 173, 92, 22);
-  R(c, '#c9a227', 6, 174, 90, 20);
-  R(c, '#2a2a2a', 7, 175, 88, 18);
-  c.textAlign = 'center';
-  c.fillStyle = '#ffe27a';
-  c.font = F(8.5);
-  c.fillText('Dr Rubio · MP 007', 51, 183);
-  c.font = F(7);
-  c.fillText('Médico de las estrellas', 51, 190);
-}
-
 // Teclado y antebrazos peludos: los brazos del sprite del Dr, dados vuelta.
 function manos(c) {
   R(c, '#000', 107, 169, 106, 12);
@@ -61,7 +49,6 @@ export function sala(c, _t = 0, { lado = false, detras } = {}) {
   lamina(c, 'consultorio');
   detras?.(c);
   monitor(c, lado ? MONITOR.lado : MONITOR.centro);
-  cartelito(c);
-  sprite(c, 'sello', 284, 197, 40); // sello del Dr sobre el escritorio
+  sprite(c, 'sello', 50, 198, 52); // sello del Dr sobre el escritorio
   if (!lado) manos(c);
 }
