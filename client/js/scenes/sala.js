@@ -2,7 +2,7 @@
 // (puzzle 2: el celular al lugar del margen derecho).
 import * as art from '../art/sala.js';
 import { game, resolver } from '../game/state.js';
-import { Typer, caption, inRect, mouse } from '../ui.js';
+import { caption, inRect, mouse } from '../ui.js';
 import { decir, tunck } from '../hud.js';
 import * as audio from '../audio.js';
 
@@ -17,7 +17,6 @@ export default {
     this.arrastre = null;
     this.leido = undefined;
     this.bostezo = false;
-    this.typer = new Typer(TEXTO);
     game.pantalla = 'sala';
     if (etapa === 'espalda') decir('Arrastrá el celular al lugar de la derecha', 6000);
   },
@@ -34,10 +33,10 @@ export default {
     } else if (this.etapa === 'frente') {
       art.frente(ctx, dt, { taza: this.arrastre !== 'taza', celular: this.arrastre !== 'celular' });
       if (!game.dock) {
-        caption(ctx, this.typer.shown(t), null, 150, TEXTO);
-        if (this.typer.done(t)) this.leido ??= t;
+        caption(ctx, TEXTO, null, 150);
+        this.leido ??= t;
       }
-      if (!game.dock && t - this.leido > 3500) { // el texto se va: tapaba el escritorio
+      if (!game.dock && t - this.leido > 10000) { // el texto se va: tapaba el escritorio
         game.dock = true; // aparece el lugar del celular en el margen
         decir('Arrastrá los objetos con el mouse', 6000);
       }
@@ -71,6 +70,6 @@ export default {
 
   click() {
     if (this.etapa === 'lateral') this.pasarAFrente();
-    else if (this.etapa === 'frente' && !game.dock) { if (this.leido) this.leido = -1e9; else this.typer.skip(); }
+    else if (this.etapa === 'frente' && !game.dock) this.leido = -1e9;
   },
 };

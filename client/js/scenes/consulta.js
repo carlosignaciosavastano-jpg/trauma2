@@ -7,7 +7,7 @@ import { W, H } from '../pix.js';
 import { game } from '../game/state.js';
 import { ARBOL, PACIENTES } from '../game/pacientes.js';
 import { iniciarCaso } from '../game/caso.js';
-import { Typer, caption, options, inRect } from '../ui.js';
+import { caption, charla, options, inRect } from '../ui.js';
 import { demanda, victoria } from './final.js';
 import * as audio from '../audio.js';
 
@@ -16,9 +16,8 @@ const INTRO_MS = 2400;
 export default {
   enter(_c, go, arg = {}) {
     this.go = go;
-    this.t = 0;
     this.rects = [];
-    this.siguiente = null;
+    this.vista = undefined;
     game.pantalla = 'consultorio';
     if (arg.id) {
       iniciarCaso(arg.id);
@@ -28,25 +27,15 @@ export default {
     } else this.entrar(arg.nodo ?? game.caso.nodo);
   },
 
-  entrar(nid) {
+  // La charla del nodo se muestra completa en un solo cuadro. `previo`: lo que el Dr acaba de elegir.
+  entrar(nid, previo = []) {
     game.caso.nodo = nid;
     this.n = ARBOL[game.caso.id][nid];
-    this.cola = [...(this.n.lines ?? [])];
+    this.vista = this.n.vista ?? (previo.length ? this.vista : undefined);
+    this.turnos = [...previo, ...(this.n.lines ?? [])];
     this.fase = 'dialogo';
-    this.avanzar();
-  },
-
-  avanzar() {
-    if (this.cola.length) {
-      const [who, text] = this.cola.shift();
-      this.linea = { who, text };
-      this.typer = new Typer(text);
-      if (who === 'Pte') audio.babble();
-      return;
-    }
-    this.linea = null;
-    if (this.siguiente) { const s = this.siguiente; this.siguiente = null; return s(); }
-    this.accion();
+    if (this.n.lines?.some(([who]) => who === 'Pte')) audio.babble();
+    if (!this.turnos.length) this.accion();
   },
 
   accion() {
@@ -60,14 +49,10 @@ export default {
 
   elegir(i) {
     const [texto, destino] = this.n.opciones[i];
-    this.cola = [['Dr', texto]];
-    this.siguiente = () => this.entrar(destino);
-    this.fase = 'dialogo';
-    this.avanzar();
+    this.entrar(destino, [['Dr', texto]]);
   },
 
   draw(ctx, t) {
-    this.t = t;
     const id = game.caso.id;
     if (this.fase === 'intro') {
       this.t0 ??= t;
@@ -76,15 +61,15 @@ export default {
       if (t - this.t0 > INTRO_MS) this.entrar('inicio');
       return;
     }
-    const vista = this.n.vista;
+    const vista = this.vista;
     if (vista === 'mano') mano(ctx);
     else if (vista === 'rx_ac') rxDiagnostico(ctx);
     else sala(ctx, t, { lado: true, detras: (c) => sentado(c, id, t) });
 
     if (this.fase === 'opciones') this.rects = options(ctx, this.n.opciones.map((o) => o[0]));
-    else if (this.linea) {
-      caption(ctx, this.typer.shown(t), this.linea.who, 150, this.linea.text);
-      if (this.typer.done(t) && Math.floor(t / 400) % 2) { ctx.fillStyle = '#ffd23f'; ctx.fillText('▼', W - 12, H - 6); }
+    else {
+      charla(ctx, this.turnos);
+      if (Math.floor(t / 400) % 2) { ctx.fillStyle = '#ffd23f'; ctx.fillText('▼', W - 12, H - 6); }
     }
   },
 
@@ -93,9 +78,6 @@ export default {
     if (this.fase === 'opciones') {
       const i = this.rects.findIndex((r) => inRect(x, y, r));
       if (i >= 0) this.elegir(i);
-    } else if (this.linea) {
-      if (!this.typer.done(this.t)) this.typer.skip();
-      else this.avanzar();
-    }
+    } else this.accion();
   },
 };

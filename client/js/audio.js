@@ -88,7 +88,6 @@ export const buzz = (v) => buzzGain?.gain.setTargetAtTime(v ? 0.03 : 0, ac.curre
 // Efectos
 export const tunck = () => tone(95, 'square', 0.25, 0.14, 45);
 export const hum = () => tone(112, 'sawtooth', 0.16, 0.8, 92, 380); // "Hummm" de voz gruesa
-export const type = () => tone(850 + Math.random() * 250, 'square', 0.02, 0.03);
 export const yawn = () => { tone(330, 'sawtooth', 0.07, 1.1, 110, 500); noise(1, 0.05, 900); };
 export const sip = () => { noise(0.3, 0.08, 1400); tone(200, 'sine', 0.06, 0.3, 120); };
 export const door = () => { noise(0.35, 0.35, 350); tone(70, 'sine', 0.3, 0.35, 35); };

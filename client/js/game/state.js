@@ -2,12 +2,11 @@
 export const MAX_AYUDAS = 3;
 
 // Puzzles del arranque, en orden: la ayuda apunta al primero sin resolver.
-export const CADENA = ['cafe', 'mensajes', 'mapa'];
+export const CADENA = ['cafe', 'mensajes'];
 
 export const AYUDAS = {
   cafe: 'Hummm… un buen café me vendría bien.',
   mensajes: 'Creo que debería ver de qué se trata',
-  mapa: 'Si solo supiera cómo llegar a la guardia?!',
   charretera: 'Hummm… creo que esto se hacía con la U ósea palpable',
   reduccion: 'Debería chequear que todo esté en su lugar',
   tecla: 'Humm… creo que sería un gran pianista',

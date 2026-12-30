@@ -1,7 +1,5 @@
-// Ayudas de interfaz compartidas por las escenas: puntero, texto con efecto de maquina de escribir,
-// cuadro de dialogo y botones.
+// Ayudas de interfaz compartidas por las escenas: puntero, cuadro de dialogo y botones.
 import { F, R, W, H } from './pix.js';
-import * as audio from './audio.js';
 
 export const mouse = { x: -1, y: -1 }; // lo actualiza main.js en cada movimiento
 
@@ -20,38 +18,28 @@ export function wrap(ctx, text, maxW) {
   return lines;
 }
 
-// Texto que aparece letra a letra con sonido de maquina de escribir.
-export class Typer {
-  constructor(text, cps = 28) { this.text = text; this.cps = cps; this.t0 = null; this.n = 0; }
-  shown(t) {
-    this.t0 ??= t;
-    const n = Math.min(this.text.length, Math.floor(((t - this.t0) * this.cps) / 1000));
-    if (n > this.n && n % 2 === 0) audio.type();
-    this.n = n;
-    return this.text.slice(0, n);
-  }
-  done(t) { return this.shown(t).length === this.text.length; }
-  skip() { this.t0 = -1e9; }
-}
-
 export const COLOR = { Dr: '#ffd23f', Pte: '#8fe3a0' };
 
-// Cuadro de texto abajo: `who` colorea el nombre de quien habla. `full` es el texto completo cuando
-// `text` se va escribiendo: asi el cuadro no crece ni saltan las palabras. Devuelve la altura usada.
-export function caption(ctx, text, who, y = 150, full = text) {
+// Cuadro de texto abajo con la charla completa: turnos = [[quien | null, texto]]. `who` colorea el nombre.
+// Devuelve la altura usada.
+export function charla(ctx, turnos, y = 150) {
   ctx.font = F(11);
   ctx.textAlign = 'left';
-  const lines = wrap(ctx, full, W - 20);
-  const h = 9 + lines.length * 13 + (who ? 13 : 0);
-  const top = Math.min(y, H - h);
+  const partir = (ancho) => turnos.flatMap(([who, text]) => wrap(ctx, who ? `${who}: ${text}` : text, ancho).map((l, i) => [l, i ? null : who]));
+  let filas = partir(W - 20);
+  if (H - 9 - filas.length * 13 < 96) filas = partir(W - 34); // cuadro alto: no pasar por debajo del celular (margen derecho)
+  const h = 9 + filas.length * 13;
+  const top = Math.max(0, Math.min(y, H - h));
   R(ctx, 'rgba(0,0,0,0.92)', 0, top, W, H - top);
-  let ty = top + 13;
-  if (who) { ctx.fillStyle = COLOR[who] ?? '#fff'; ctx.fillText(`${who}:`, 10, ty); ty += 13; }
-  ctx.fillStyle = '#fff';
-  let quedan = text.length;
-  for (const l of lines) { ctx.fillText(l.slice(0, Math.max(0, quedan)), 10, ty); quedan -= l.length + 1; ty += 13; }
+  filas.forEach(([l, who], i) => {
+    ctx.fillStyle = '#fff';
+    ctx.fillText(l, 10, top + 13 + i * 13);
+    if (who) { ctx.fillStyle = COLOR[who] ?? '#fff'; ctx.fillText(`${who}:`, 10, top + 13 + i * 13); }
+  });
   return H - top;
 }
+
+export const caption = (ctx, text, who, y) => charla(ctx, [[who, text]], y);
 
 export function button(ctx, r, label, { off = false } = {}) {
   const on = !off && hover(r);

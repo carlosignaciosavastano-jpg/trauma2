@@ -1,5 +1,5 @@
 // Interfaz fija sobre las escenas: el celular en el margen derecho, el smartphone
-// (mensajes, mapa, ayuda) y el aviso "Hummm" de la voz del doctor.
+// (mensajes, ayuda) y el aviso "Hummm" de la voz del doctor.
 import { F, R, W, H } from './pix.js';
 import { game, pedirAyuda, resolver } from './game/state.js';
 import * as audio from './audio.js';
@@ -8,7 +8,7 @@ import { sprite } from './art/imagenes.js';
 
 export const DOCK = { x: 299, y: 62, w: 18, h: 34 };
 const PHONE = { x: 100, y: 6, w: 120, h: 188 };
-const BTN = [60, 88, 116].map((y) => ({ x: 110, y, w: 100, h: 22 }));
+const BTN = [68, 100].map((y) => ({ x: 110, y, w: 100, h: 22 }));
 const HOME = { x: 150, y: 176, w: 20, h: 12 }; // boton fisico de abajo: volver / cerrar
 
 const MENSAJES = {
@@ -31,23 +31,20 @@ export function tunck() {
 
 function abrir() { abierto = true; vista = 'home'; }
 
-function mapa() {
-  if (game.pantalla !== 'sala') return decir('Hummm… ya estoy en la guardia.');
-  if (!game.resueltos.mensajes) return tunck();
+// Cerrar el celular con los mensajes ya leidos lleva directo a la guardia.
+function cerrar() {
   abierto = false;
-  resolver('mapa');
-  go('guardia'); // el mapa lleva directo a la guardia
+  if (game.pantalla === 'sala' && game.resueltos.mensajes) go('guardia');
 }
 
 function clickCelular(x, y) {
-  if (!inRect(x, y, PHONE)) { abierto = false; return; }
-  if (inRect(x, y, HOME)) { if (vista === 'home') abierto = false; else vista = 'home'; return; }
+  if (!inRect(x, y, PHONE)) return cerrar();
+  if (inRect(x, y, HOME)) { if (vista === 'home') cerrar(); else vista = 'home'; return; }
   if (vista !== 'home') return;
   if (inRect(x, y, BTN[0])) {
     vista = 'msgs';
-    if (game.pantalla === 'sala') resolver('mensajes'); // desbloquea el mapa
-  } else if (inRect(x, y, BTN[1])) mapa();
-  else if (inRect(x, y, BTN[2])) {
+    if (game.pantalla === 'sala') resolver('mensajes');
+  } else if (inRect(x, y, BTN[1])) {
     const a = pedirAyuda();
     if (a) { ayuda = a; vista = 'ayuda'; } else { audio.tunck(); decir('Ya usé mis 3 ayudas. Ahora a arreglármelas solo.'); }
   }
@@ -78,7 +75,7 @@ function dibujarCelular(ctx) {
   ctx.fill();
 
   if (vista === 'home') {
-    ['1  MENSAJES', '2  MAPA', '3  AYUDA!!!'].forEach((t, i) => button(ctx, BTN[i], t));
+    ['1  MENSAJES', '2  AYUDA!!!'].forEach((t, i) => button(ctx, BTN[i], t));
     return;
   }
   ctx.font = F(9.5);
