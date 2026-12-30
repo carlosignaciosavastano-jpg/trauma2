@@ -1,6 +1,6 @@
 // Consultorio en primera persona: fondo pixel art; monitor, cartelito y manos peludas del Dr por codigo.
 import { F, R } from '../pix.js';
-import { imagen, lamina } from './imagenes.js';
+import { imagen, lamina, sprite } from './imagenes.js';
 
 // Monitor grande (solo el Dr) o chico a un costado (cuando hay un paciente en la silla).
 export const MONITOR = { centro: { x: 88, y: 66, w: 144, h: 92 }, lado: { x: 4, y: 94, w: 78, h: 60 } };
@@ -62,5 +62,6 @@ export function sala(c, _t = 0, { lado = false, detras } = {}) {
   detras?.(c);
   monitor(c, lado ? MONITOR.lado : MONITOR.centro);
   cartelito(c);
+  sprite(c, 'sello', 284, 197, 40); // sello del Dr sobre el escritorio
   if (!lado) manos(c);
 }

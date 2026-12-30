@@ -21,7 +21,7 @@ export function imagen(nombre) {
 // Arte hecho con GPT (docs/ARTE.md). PIXEL se escala sin suavizar; el resto son primeros planos pintados.
 const PIXEL = ['quirofano', 'fachada', 'guardia', 'consultorio', 'sala_lateral', 'sala_frente', 'sala_espalda', 'heroe'];
 const PINTADO = ['cara_rubio', 'cara_armando', 'cara_dolores', 'abogado', 'mano', 'reduccion', 'yeso_abierto', 'cabestrillo'];
-const SPRITES = ['dr_rubio', 'dr_lince', 'dr_kline', 'dr_hart', 'pte_armando', 'pte_dolores', 'taza', 'celular', 'secretaria'];
+const SPRITES = ['dr_rubio', 'dr_lince', 'dr_kline', 'dr_hart', 'pte_armando', 'pte_dolores', 'taza', 'celular', 'secretaria', 'sello'];
 
 // Se piden todas al arrancar para que ninguna escena aparezca vacia.
 export const precargar = () => [...PIXEL, ...PINTADO, ...SPRITES].forEach((n) => imagen(`${n}.webp`));
