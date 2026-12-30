@@ -33,9 +33,9 @@ function abrir() { abierto = true; vista = 'home'; }
 function mapa() {
   if (game.pantalla !== 'sala') return decir('Hummm… ya estoy en la guardia.');
   if (!game.resueltos.mensajes) return tunck();
-  if (game.resueltos.laberinto) return decir('Ya conozco el camino.');
   abierto = false;
-  go('laberinto');
+  resolver('mapa');
+  go('guardia'); // el mapa lleva directo a la guardia
 }
 
 function clickCelular(x, y) {

@@ -2,6 +2,8 @@
 
 Láminas hechas con GPT (dic-2026), recortadas de grillas 2x2 de 1536x1024. El cupo gratis alcanza para ~5 por día: pedir siempre grilla.
 
+**Solo GPT.** No mezclar con otro editor de imágenes: cambia la estética. Si no hay cupo, se espera. Pedir todo en el mismo chat, citando las láminas anteriores como referencia de estilo.
+
 | Estilo | Uso | Base del pedido |
 |---|---|---|
 | Pixel art | escenarios y personajes de cuerpo entero | "late-1980s point-and-click adventure, 320x200 VGA/EGA pixel art, 16 saturated colors, ordered dithering, bold black outlines, front view like a theater stage" |

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { game, resetGame, pedirAyuda, resolver, activar, MAX_AYUDAS } from './state.js';
 import { NAMES } from './characters.js';
 
-test('la ayuda sigue la cadena: primero cafe, despues mensajes, despues laberinto', () => {
+test('la ayuda sigue la cadena: primero cafe, despues mensajes, despues el mapa', () => {
   resetGame('rubio', 'X');
   assert.match(pedirAyuda(), /^Ayuda 1\/3: .*café/);
   resolver('cafe');
@@ -22,7 +22,7 @@ test('solo hay 3 ayudas en toda la partida', () => {
 
 test('un puzzle activo pasa por delante de la cadena y al resolverlo se libera', () => {
   resetGame('rubio', 'X');
-  ['cafe', 'mensajes', 'laberinto'].forEach(resolver);
+  ['cafe', 'mensajes', 'mapa'].forEach(resolver);
   activar('tecla');
   assert.match(pedirAyuda(), /gran pianista/);
   resolver('tecla');

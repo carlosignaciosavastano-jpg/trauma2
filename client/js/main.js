@@ -11,7 +11,7 @@ ctx.scale(canvas.width / W, canvas.height / H); // las escenas dibujan en 320x20
 let current = null;
 
 // Cambia de escena. Una escena es { enter?(ctx, go, arg), draw(ctx, t), down/move/up/click?(x, y), hud? }.
-// hud: false oculta el celular y el aviso (cinematicas y laberinto).
+// hud: false oculta el celular y el aviso (cinematicas).
 function go(name, arg) {
   current = scenes[name];
   current.enter?.(ctx, go, arg);
