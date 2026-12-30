@@ -1,9 +1,10 @@
-// Interfaz fija sobre las escenas: el lugar del celular en el margen derecho, el smartphone
+// Interfaz fija sobre las escenas: el celular en el margen derecho, el smartphone
 // (mensajes, mapa, ayuda) y el aviso "Hummm" de la voz del doctor.
 import { F, R, W, H } from './pix.js';
 import { game, pedirAyuda, resolver } from './game/state.js';
 import * as audio from './audio.js';
 import { inRect, wrap, button } from './ui.js';
+import { sprite } from './art/imagenes.js';
 
 export const DOCK = { x: 299, y: 62, w: 18, h: 34 };
 const PHONE = { x: 100, y: 6, w: 120, h: 188 };
@@ -94,14 +95,8 @@ function dibujarCelular(ctx) {
 
 export function draw(ctx, t) {
   if (game.dock) {
-    R(ctx, '#000', 296, 54, 24, 50);
-    R(ctx, '#d02020', 296, 54, 1, 50);
-    if (game.celular) {
-      R(ctx, '#111', DOCK.x, DOCK.y, DOCK.w, DOCK.h);
-      R(ctx, '#2e6fb8', DOCK.x + 2, DOCK.y + 3, DOCK.w - 4, DOCK.h - 10);
-      R(ctx, '#9fd0ff', DOCK.x + 4, DOCK.y + 6, DOCK.w - 8, 2);
-      R(ctx, '#555', DOCK.x + 7, DOCK.y + DOCK.h - 5, 4, 2);
-    } else {
+    if (game.celular) sprite(ctx, 'celular', DOCK.x + DOCK.w / 2, DOCK.y + DOCK.h, DOCK.h);
+    else { // donde soltar el celular
       ctx.strokeStyle = '#ffd23f';
       ctx.setLineDash([2, 2]);
       ctx.strokeRect(DOCK.x + 0.5, DOCK.y + 0.5, DOCK.w - 1, DOCK.h - 1);

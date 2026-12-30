@@ -52,14 +52,15 @@ export default {
       R(ctx, '#3a2a1c', PUERTA.x - 4, PUERTA.y - 4, PUERTA.w + 8, 4);
       R(ctx, '#3a2a1c', PUERTA.x - 4, PUERTA.y, 4, PUERTA.h);
       R(ctx, '#3a2a1c', PUERTA.x + PUERTA.w, PUERTA.y, 4, PUERTA.h);
-      R(ctx, 'rgba(255,244,207,0.18)', PUERTA.x - 40, PUERTA.y + 40, 40, PUERTA.h - 40); // luz que entra a la sala
+      const luz = ctx.createLinearGradient(PUERTA.x - 40, 0, PUERTA.x - 4, 0); // luz que entra a la sala, sin borde duro
+      luz.addColorStop(0, 'rgba(255,244,207,0)');
+      luz.addColorStop(1, 'rgba(255,244,207,0.22)');
+      R(ctx, luz, PUERTA.x - 40, PUERTA.y, 36, PUERTA.h);
       ctx.save();
       ctx.beginPath();
       ctx.rect(PUERTA.x, PUERTA.y, PUERTA.w, PUERTA.h);
       ctx.clip();
-      ctx.translate(262 + sale * 70, 200);
-      ctx.scale(0.8, 0.8);
-      ctx.translate(-262, -200);
+      ctx.translate(sale * 70, 0);
       art.sombra(ctx);
       ctx.restore();
       cue(5400, audio.babble);

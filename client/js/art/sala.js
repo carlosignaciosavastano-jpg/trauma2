@@ -79,16 +79,9 @@ export function cara(c, o = {}) {
   }
 }
 
-// Silueta femenina con sobrepeso sobre el hombro del Dr.
+// Silueta de la secretaria a contraluz (Gemini), apoyada en el piso de la puerta.
 export function sombra(c) {
-  c.fillStyle = '#0c0c12';
-  c.beginPath();
-  c.ellipse(262, 168, 52, 46, 0, 0, Math.PI * 2);
-  c.fill();
-  c.beginPath();
-  c.ellipse(262, 100, 20, 24, 0, 0, Math.PI * 2);
-  c.fill();
-  R(c, '#0c0c12', 248, 118, 28, 20);
+  sprite(c, 'secretaria', 262, 202, 142);
 }
 
 export function globo(c, x, y, w, h) {
