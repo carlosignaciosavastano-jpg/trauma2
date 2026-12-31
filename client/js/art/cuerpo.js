@@ -125,8 +125,8 @@ export function rxDiagnostico(c) {
 // ---- Mano enyesada (puzzle 7 y pantalla de la paciente) ------------------------------------------
 // Rectangulos para los clicks, sobre la lamina. unas[0] = indice, unas[1] = medio; dedos igual.
 export const MANO = {
-  unas: [{ x: 208, y: 48, w: 21, h: 19 }, { x: 161, y: 29, w: 23, h: 20 }],
-  dedos: [{ x: 184, y: 41, w: 45, h: 82 }, { x: 141, y: 22, w: 44, h: 100 }],
+  unas: [{ x: 191, y: 54, w: 21, h: 12 }, { x: 148, y: 41, w: 24, h: 12 }],
+  dedos: [{ x: 179, y: 66, w: 40, h: 56 }, { x: 134, y: 53, w: 44, h: 68 }],
 };
 
 // palidez[i]: 0-1, una i blanca (llenado capilar lento). temblor: sacudida por dolor.

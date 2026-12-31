@@ -16,8 +16,8 @@ export function sala(c, dt) {
   lamina(c, 'guardia');
   const flick = Math.sin(dt / 90) > 0.85 ? 0.4 : 0.12;
   R(c, `rgba(40,0,0,${flick})`, 0, 0, W, H);
-  etiqueta(c, 'Laescalera Armando', 48, 38);
-  etiqueta(c, 'Dedalos Dolores', 112, 196);
-  etiqueta(c, 'Tirado JuanMarcos', 196, 184);
-  etiqueta(c, 'Leonel Armando Mise', 270, 34);
+  etiqueta(c, 'Laescalera Armando', 48, 34);
+  etiqueta(c, 'Dedalos Dolores', 88, 176);
+  etiqueta(c, 'Tirado JuanMarcos', 150, 196);
+  etiqueta(c, 'Leonel Armando Mise', 270, 26);
 }
