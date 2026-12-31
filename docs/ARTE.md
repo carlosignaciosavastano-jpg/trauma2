@@ -24,4 +24,4 @@ Sprites: fondo magenta liso `#FF00FF`, después se hace transparente.
 Si se cambia una lámina hay que recalibrar las zonas de click (`MANO`, `ZONA`, `CELULAR_ESPALDA`, `OJOS`).
 Letra: Atkinson Hyperlegible para todo lo que se lee; VT323 solo en el título (ambas SIL OFL 1.1). Mínimo 7 px de juego, diálogos 11.
 
-- mano.webp: GPT; dedos indice y medio estirados armados por codigo a partir del anular (w/dedos.py).
+- mano.webp: GPT, dedos estirados por codigo y retocada a mano por el Profesor (31-dic).
