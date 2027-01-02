@@ -49,7 +49,7 @@ function traccion(c, dt) {
   const tira = Math.sin(dt / 160) * 1.5;
   c.strokeStyle = c.fillStyle = '#ffd23f';
   c.lineWidth = 2.5;
-  for (const [x0, y0, x1, y1] of [[226, 79, 246 + tira, 75], [221, 76, 211 - tira, 58]]) {
+  for (const [x0, y0, x1, y1] of [[248, 45, 276 + tira, 45], [222, 45, 198 - tira, 45]]) {
     const a = Math.atan2(y1 - y0, x1 - x0);
     c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
     c.beginPath();
