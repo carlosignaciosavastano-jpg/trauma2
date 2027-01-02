@@ -4,7 +4,7 @@ Láminas hechas con GPT (dic-2026), recortadas de grillas 2x2 de 1536x1024. El c
 
 **Solo GPT.** No mezclar con otro editor de imágenes: cambia la estética. Si no hay cupo, se espera. Pedir todo en el mismo chat, citando las láminas anteriores como referencia de estilo.
 
-Excepción pedida por el usuario: `secretaria.webp` (silueta a contraluz, fondo magenta) y `sello.webp` (sello del Dr Rubio en el escritorio) se hicieron con GPT, pixel art.
+Excepción pedida por el usuario: `secretaria.webp` (silueta a contraluz, fondo magenta) se hizo con Gemini. `sello.webp` (sello del Dr Rubio) es GPT, pixel art.
 
 | Estilo | Uso | Base del pedido |
 |---|---|---|
